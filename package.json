@@ -1,0 +1,71 @@
+{
+  "publisher": "simonhe",
+  "name": "vscode-pi-run",
+  "displayName": "vscode-pi-run",
+  "version": "0.0.1",
+  "packageManager": "pnpm@10.24.0",
+  "description": "vscode-pi-run",
+  "author": "Simon He <https://github.com/Simon-He95>",
+  "license": "MIT",
+  "funding": "https://github.com/sponsors/Simon-He95",
+  "homepage": "https://github.com/Simon-He95/vscode-pi-run#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Simon-He95/vscode-pi-run"
+  },
+  "bugs": {
+    "url": "https://github.com/Simon-He95/vscode-pi-run/issues"
+  },
+  "sponsor": {
+    "url": "https://github.com/Simon-He95/sponsor"
+  },
+  "keywords": [
+    "vscode",
+    "vscode-use",
+    "vscode-template"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/index.js",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.75.1"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.piRunLastCommand",
+        "title": "Pi: Re-run Last Command",
+        "category": "Pi"
+      }
+    ]
+  },
+  "scripts": {
+    "dev": "nr build",
+    "test": "vitest",
+    "build": "tsdown",
+    "pack": "vsce package --no-dependencies",
+    "lint": "eslint . --cache",
+    "lint:fix": "nr lint --fix",
+    "publish": "vsce publish --no-dependencies",
+    "typecheck": "tsc --noEmit",
+    "release": "nr build --minify && bumpp && nr publish"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^3.16.0",
+    "@types/node": "^18.19.130",
+    "@types/vscode": "1.75.1",
+    "@vscode-use/utils": "0.1.61",
+    "@vscode/vsce": "^3.7.1",
+    "bumpp": "^9.11.1",
+    "eslint": "^9.39.1",
+    "tsdown": "^0.9.9",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+
+}
