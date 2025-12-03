@@ -21,13 +21,11 @@ export = createExtension(() => {
       if (activeTerminal.shellIntegration) {
         // 当前终端可以直接使用
         activeTerminal.sendText((link as any).script)
-        lastSentCommand = (link as any).script
       }
       else {
         // 新开终端
         const pi = createTerminal('pi-command')
         pi.sendText((link as any).script)
-        lastSentCommand = (link as any).script
       }
     }
   })
